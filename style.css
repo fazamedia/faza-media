@@ -117,62 +117,15 @@ button { font-family: inherit; cursor: pointer; }
 .live-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff3b30; position: absolute; top: 20px; left: 20px; animation: pulse 1.4s infinite; }
 .live-label { position: absolute; top: 14px; left: 38px; font-size: 0.75rem; font-weight: 700; color: #ff3b30; letter-spacing: 1px; }
 
-/* UPDATE HERO VIDEO THUMBNAIL */
-.screen-link {
-  display: block;
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  margin: 26px 0 16px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-  border: 1px solid var(--border);
-  transition: transform 0.3s ease;
-}
-.screen-link:hover {
-  transform: scale(1.02);
-}
-.hero-card .screen {
-  margin: 0;
-  width: 100%;
-  aspect-ratio: 16/9;
-  position: relative;
-  background: #1a0f08;
-}
-.youtube-thumb {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.play-button {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 60px;
-  height: 60px;
-  background: rgba(217, 139, 43, 0.9);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
-  transition: all 0.3s ease;
-}
-.play-button svg {
-  width: 35px;
-  height: 35px;
-  margin-left: 5px;
-}
-.screen-link:hover .play-button {
-  background: #e69d3d;
-  transform: translate(-50%, -50%) scale(1.1);
-}
-.screen::after {
-  display: none; 
-}
-
+/* HERO VIDEO */
+.screen-link { display: block; position: relative; border-radius: 12px; overflow: hidden; margin: 26px 0 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); border: 1px solid var(--border); transition: transform 0.3s ease; }
+.screen-link:hover { transform: scale(1.02); }
+.hero-card .screen { margin: 0; width: 100%; aspect-ratio: 16/9; position: relative; background: #1a0f08; }
+.youtube-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+.play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(217, 139, 43, 0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.5); transition: all 0.3s ease; }
+.play-button svg { width: 35px; height: 35px; margin-left: 5px; }
+.screen-link:hover .play-button { background: #e69d3d; transform: translate(-50%, -50%) scale(1.1); }
+.screen::after { display: none; }
 .cam-row { display: flex; gap: 8px; }
 .cam { flex: 1; text-align: center; padding: 8px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--border); font-size: 0.72rem; font-weight: 600; color: var(--muted); }
 .cam.active { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 1px var(--accent-glow); }
@@ -245,21 +198,11 @@ button { font-family: inherit; cursor: pointer; }
 
 .catatan-harga { text-align: center; margin-top: 40px; font-size: 1.1rem; color: var(--text); font-weight: 500; line-height: 1.6; }
 
-/* ===== DESAIN SEWA ALAT MULTIMEDIA ===== */
+/* ===== DESAIN SEWA ALAT MULTIMEDIA (ACCORDION LIST) ===== */
 .sewa-alat { padding-top: 90px; }
-.kategori-judul { font-size: 1.5rem; font-weight: 800; color: var(--accent); margin-bottom: 20px; text-transform: uppercase; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
-.alat-list { display: flex; flex-direction: column; gap: 24px; }
-.alat-item { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 30px; transition: transform 0.3s ease, border-color 0.3s; gap: 20px; }
-.alat-item:hover { transform: translateY(-3px); border-color: var(--accent); }
-.alat-info { flex: 1; }
-.alat-info h4 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; color: var(--text); margin-bottom: 8px; letter-spacing: 0.5px; }
-.alat-info p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; margin-bottom: 0; max-width: 800px; }
-.alat-harga { flex-shrink: 0; }
-.btn-harga-merah { background: linear-gradient(180deg, #cc0000 0%, #800000 100%); border: 2px solid #ff4b4b; border-radius: 8px; padding: 8px 30px; color: white; display: inline-flex; align-items: baseline; gap: 8px; box-shadow: 0 4px 0 #550000, 0 8px 15px rgba(0,0,0,0.4); transition: transform 0.1s, box-shadow 0.1s; cursor: pointer; font-family: inherit; }
-.btn-harga-merah:active { transform: translateY(4px); box-shadow: 0 0px 0 #550000, 0 4px 10px rgba(0,0,0,0.4); }
-.btn-harga-merah .angka { font-size: 1.5rem; font-weight: 800; text-shadow: 1px 1px 2px #000; }
-.btn-harga-merah .slash { font-size: 1.2rem; font-weight: 400; color: #ffcccc; }
-.btn-harga-merah .durasi { font-size: 0.9rem; font-weight: 600; }
+.alat-item-accordion { padding: 10px 0; }
+.alat-item-accordion h4 { font-size: 1.15rem; font-weight: 800; text-transform: uppercase; color: #333; margin-bottom: 6px; }
+.alat-item-accordion p { font-size: 0.9rem; color: #555; line-height: 1.5; margin-bottom: 0; }
 
 /* ===== FLOW ===== */
 .flow { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -330,6 +273,64 @@ button { font-family: inherit; cursor: pointer; }
 .footer-links a:hover { color: var(--accent); }
 .copyright { font-size: 0.8rem; color: var(--muted); }
 
+/* ===== UPDATE JUDUL ACCORDION (RATA & SEJAJAR) ===== */
+.custom-title {
+  display: flex !important;
+  align-items: center !important;
+  padding: 20px 30px !important;
+}
+
+/* Membuat semua teks sejajar dalam satu baris */
+.custom-title .judul-utama,
+.custom-title .ampersand,
+.custom-title .judul-sub {
+  font-size: 1.5rem; /* Ukuran disamakan persis */
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* KAMERA / AUDIO / AKSESORIS (Tebal) */
+.custom-title .judul-utama {
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-right: 8px; /* Jarak ke tanda & */
+}
+
+/* Tanda & (Agak tipis) */
+.custom-title .ampersand {
+  font-weight: 500;
+  margin-right: 8px; /* Jarak ke sub-judul */
+  opacity: 0.9;
+}
+
+/* CAMCORDER / PENDUKUNG / JARINGAN (Semi-bold) */
+.custom-title .judul-sub {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Ikon Panah (Didorong ke kanan) */
+.custom-title .arrow-icon {
+  margin-left: auto;
+  font-size: 1.2rem;
+  position: relative;
+  top: 2px; /* Sedikit penyesuaian visual agar sejajar tengah */
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 600px) {
+  .custom-title {
+    padding: 15px 20px !important;
+  }
+  
+  .custom-title .judul-utama,
+  .custom-title .ampersand,
+  .custom-title .judul-sub {
+    font-size: 1.1rem; /* Ukuran disamakan untuk HP */
+  }
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 960px) {
   .hero-inner, .about-inner, .booking-inner { grid-template-columns: 1fr; }
@@ -350,9 +351,17 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 @media (max-width: 768px) {
-  .alat-item { flex-direction: column; text-align: center; padding: 20px; gap: 15px; }
-  .alat-info p { margin-bottom: 10px; }
-  .alat-harga { width: 100%; display: flex; justify-content: center; }
+  .alat-item { 
+    flex-direction: column; 
+    align-items: flex-start; 
+    padding: 20px; 
+    gap: 12px; 
+  }
+  .alat-harga { 
+    width: 100%; 
+    display: flex; 
+    justify-content: flex-start; 
+  }
 }
 
 @media (max-width: 600px) {

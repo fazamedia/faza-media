@@ -21,7 +21,6 @@
       
       <!-- MENU NAVIGASI -->
       <nav class="nav-links" id="navLinks">
-        <!-- Dropdown Menu Navbar -->
         <div class="dropdown">
           <a href="#layanan" class="dropbtn">Paket Live <span class="arrow">▼</span></a>
           <div class="dropdown-content">
@@ -34,7 +33,6 @@
             <a href="#layanan">Paket 4 + Drone</a>
           </div>
         </div>
-
         <a href="#sewa-alat">Sewa Alat</a>
         <a href="#alur">Alur Booking</a>
         <a href="#booking">Booking</a>
@@ -77,8 +75,6 @@
           <div class="live-dot"></div>
           <span class="live-label">LIVE</span>
           <div class="hero-card-body">
-            
-            <!-- THUMBNAIL VIDEO YOUTUBE -->
             <a href="https://www.youtube.com/live/AcqOlhURTeU?si=UAx9sH7bt2oVy_Ro" target="_blank" rel="noopener" class="screen-link">
               <div class="screen">
                 <img src="https://img.youtube.com/vi/AcqOlhURTeU/maxresdefault.jpg" alt="Portofolio Live Streaming Faza Media" class="youtube-thumb">
@@ -87,7 +83,6 @@
                 </div>
               </div>
             </a>
-
             <div class="cam-row">
               <span class="cam">CAM 1</span>
               <span class="cam active">CAM 2</span>
@@ -323,7 +318,7 @@
     </div>
   </section>
 
-  <!-- ===== SEWA ALAT MULTIMEDIA ===== -->
+  <!-- ===== SEWA ALAT MULTIMEDIA (MODEL ACCORDION SEPERTI GAMBAR) ===== -->
   <section class="section sewa-alat" id="sewa-alat" style="background: var(--bg-2); border-top: 1px solid var(--border);">
     <div class="container">
       <div class="section-head">
@@ -331,232 +326,253 @@
         <p>Faza Media menjadi pilihan yang tepat bagi Anda yang ingin mengabadikan momen. Tersedia berbagai macam alat produksi multimedia dengan kualitas terbaik.</p>
       </div>
 
-      <div class="alat-list">
+      <div class="paket-list">
 
-        <!-- Kategori: KAMERA -->
-        <h3 class="kategori-judul">Kamera & Camcorder</h3>
-        
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>KAMERA PTZ CMOS 4K 60FPS</h4>
-            <p>Kamera PTZ 4K Pelacakan Otomatis dengan Output Streaming 3G-SDI, HDMI, USB, dan IP secara bersamaan. Lensa 60°, zoom optic 30X, 4Kp60 UHD, Mendukung NDI HX2, Mendukung PoE.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Kamera PTZ" data-price="350000">
-                <span class="angka">350.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
+        <!-- KATEGORI: KAMERA -->
+        <details class="paket-card">
+          <summary class="pita-judul custom-title">
+            <span class="judul-utama">KAMERA</span> 
+            <span class="ampersand">&</span> 
+            <span class="judul-sub">CAMCORDER</span>
+            <span class="arrow-icon">▼</span>
+          </summary>
+          <div class="paket-detail" style="text-align: left;">
+            <!-- Item 1 -->
+            <div class="alat-item-accordion">
+              <h4>KAMERA PTZ CMOS 4K 60FPS</h4>
+              <p>Kamera PTZ 4K Pelacakan Otomatis dengan Output Streaming 3G-SDI, HDMI, USB, dan IP secara bersamaan. Lensa 60°, zoom optic 30X, 4Kp60 UHD, Mendukung NDI HX2, Mendukung PoE.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Kamera PTZ" data-price="350000">
+                  <span class="angka">350.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+            
+            <!-- Item 2 -->
+            <div class="alat-item-accordion">
+              <h4>SONY PXW-Z90 4K HDR CAMCORDER</h4>
+              <p>Sony Camcorder PXW-Z90 adalah camcorder dari Sony menawarkan kualitas siaran 4K dengan fitur-fitur canggih seperti fokus otomatis berkecepatan tinggi, ultra kecepatan HDR instan, hingga 960fps Super slow-motion dan streaming pada 2.4GHz atau 5GHz dengan QoS.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Sony Z90" data-price="300000">
+                  <span class="angka">300.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 3 -->
+            <div class="alat-item-accordion">
+              <h4>SONY ALPHA A6300 MIRRORLESS</h4>
+              <p>Sony merilis salah satu produk kamera mirrorless-nya, yaitu Sony Alpha 6300. Dipersenjatai dengan perpaduan antara sensor CMOS Exmor 24,2 MP10 dan prosesor gambar BIONZ X.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Sony A6300" data-price="250000">
+                  <span class="angka">250.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 4 -->
+            <div class="alat-item-accordion">
+              <h4>HANDYCAM PANASONIC HC-V385</h4>
+              <p>HC-V385 menggabungkan perekaman video Full 1080p HD, foto diam 10 megapiksel dan lensa zoom optik 50x yang kuat. Sensor MOS 1/5.8" 8.51 megapiksel sensitivitas cahaya rendah tinggi lanjut.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Handycam" data-price="150000">
+                  <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>SONY PXW-Z90 4K HDR CAMCORDER</h4>
-            <p>Sony Camcorder PXW-Z90 adalah camcorder dari Sony menawarkan kualitas siaran 4K dengan fitur-fitur canggih seperti fokus otomatis berkecepatan tinggi, ultra kecepatan HDR instan, hingga 960fps Super slow-motion dan streaming pada 2.4GHz atau 5GHz dengan QoS.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Sony Z90" data-price="300000">
-                <span class="angka">300.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
+        <!-- KATEGORI: PERANGKAT PENDUKUNG -->
+        <details class="paket-card">
+          <summary class="pita-judul custom-title">
+            <span class="judul-utama">AUDIO</span> 
+            <span class="ampersand">&</span> 
+            <span class="judul-sub">PENDUKUNG</span>
+            <span class="arrow-icon">▼</span>
+          </summary>
+          <div class="paket-detail" style="text-align: left;">
+            <!-- Item 1 -->
+            <div class="alat-item-accordion">
+              <h4>BLACKMAGIC ATEM MINI PRO</h4>
+              <p>ATEM Mini Pro ISO HDMI Live Stream Switcher dari Blackmagic Design adalah pengubah produksi langsung empat input dengan panel kontrol terintegrasi yang dirancang untuk streaming langsung multikamera.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Atem Mini Pro" data-price="500000">
+                  <span class="angka">500.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+            
+            <!-- Item 2 -->
+            <div class="alat-item-accordion">
+              <h4>ELGATO HD60 X CAPTURE CARD 4K</h4>
+              <p>Elgato HD60 X external capture card USB 3.0 berperforma tinggi untuk streaming dan merekam gameplay 4K. Teknologi low-latency dengan passthrough hingga 4K60 HDR, VRR.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Elgato HD60 X" data-price="100000">
+                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 3 -->
+            <div class="alat-item-accordion">
+              <h4>FOCUSRITE SCARLETT SOLO 4TH GEN</h4>
+              <p>Scarlett Solo memudahkan Anda merekam dan merilis lagu. Preamp mikrofon ultra-rendah noise. Konverter kelas studio dengan rentang dinamis 120dB.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Focusrite" data-price="100000">
+                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 4 -->
+            <div class="alat-item-accordion">
+              <h4>SOUNDCARD BEHRINGER UMC202HD</h4>
+              <p>Behringer U-Phoria UMC202HD 2x2 USB 2.0 Audio Interface with 2 MIDAS Preamps, and Phantom Power. 2-channel, 2-input interface untuk Mac atau Windows PC.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Behringer UMC202HD" data-price="100000">
+                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>SONY ALPHA A6300 MIRRORLESS</h4>
-            <p>Sony merilis salah satu produk kamera mirrorless-nya, yaitu Sony Alpha 6300. Dipersenjatai dengan perpaduan antara sensor CMOS Exmor 24,2 MP10 dan prosesor gambar BIONZ X.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Sony A6300" data-price="250000">
-                <span class="angka">250.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
+        <!-- KATEGORI: AKSESORIS & JARINGAN -->
+        <details class="paket-card">
+          <summary class="pita-judul custom-title">
+            <span class="judul-utama">AKSESORIS</span> 
+            <span class="ampersand">&</span> 
+            <span class="judul-sub">JARINGAN</span>
+            <span class="arrow-icon">▼</span>
+          </summary>
+          <div class="paket-detail" style="text-align: left;">
+            <!-- Item 1 -->
+            <div class="alat-item-accordion">
+              <h4>INTERCOM MAGNUSTEK XTALK</h4>
+              <p>MAGNUSTEK Xtalk X5 adalah headset interkom nirkabel yang menetapkan standar baru untuk komunikasi tim, memastikan keamanan dan keandalan yang tak tertandingi.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Intercom" data-price="300000">
+                  <span class="angka">300.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+            
+            <!-- Item 2 -->
+            <div class="alat-item-accordion">
+              <h4>WIRELESS HDMI VIDEO TRANSMITTER</h4>
+              <p>Transmission range up to 200M. Jarak transmisi hingga 200M, transmisi lancar dan stabil. Cocok digunakan untuk shooting, streaming, meeting, seminar.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Wireless HDMI" data-price="150000">
+                  <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 3 -->
+            <div class="alat-item-accordion">
+              <h4>DJI RS 4 MINI GIMBAL STABILIZER</h4>
+              <p>Stabilizer gimbal satu tangan yang ringan dan mampu menahan beban hingga 2 kg. Dilengkapi dengan pelepasan tunggal dan penguncian algoritma stabilitas.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Gimbal" data-price="200000">
+                  <span class="angka">200.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 4 -->
+            <div class="alat-item-accordion">
+              <h4>HUAWEI ROUTER 4G B818-263</h4>
+              <p>Huawei B818 Wireless Gateway adalah gerbang nirkabel tercepat 4G+ untuk pengguna di negara tempat tinggal yang menyediakan akses data dan layanan suara yang beragam dan fleksibel bagi pengguna.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Router Huawei" data-price="100000">
+                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 5 -->
+            <div class="alat-item-accordion">
+              <h4>MIDI M-VAVE SMC-PAD</h4>
+              <p>M-VAVE SMC-PAD adalah pengontrol MIDI portabel yang dirancang untuk musisi yang mencari alat yang ringkas dan serbaguna untuk produksi dan pertunjukan musik.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Midi M-VAVE" data-price="150000">
+                  <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 6 -->
+            <div class="alat-item-accordion">
+              <h4>BAFO HDMI EXTENDER 4 PORT</h4>
+              <p>HDMI Splitter Extender adalah produk untuk membagi dan memperluas sinyal HDMI. Menggunakan CAT6 tunggal atau kabel ethernet berkualitas tinggi hingga 60 meter.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Bafo 4 Port" data-price="200000">
+                  <span class="angka">200.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 7 -->
+            <div class="alat-item-accordion">
+              <h4>BAFO HDMI EXTENDER</h4>
+              <p>HDMI Splitter Extender adalah produk untuk membagi dan memperluas sinyal HDMI. Menggunakan CAT6 tunggal atau kabel ethernet berkualitas tinggi hingga 60 meter.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Bafo" data-price="100000">
+                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 8 -->
+            <div class="alat-item-accordion">
+              <h4>VENTION HDMI SPLITTER</h4>
+              <p>Vention 4K Ultra HD adalah alat pembagi sinyal HDMI yang memungkinkan Anda menampilkan sinyal audio dan video dari 1 perangkat sumber secara bersamaan.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Vention Splitter" data-price="50000">
+                  <span class="angka">50.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 9 -->
+            <div class="alat-item-accordion">
+              <h4>KABEL HDMI VENTION V2.0 20M</h4>
+              <p>Kabel Vention HDMI Male to Male merupakan kabel koneksi kamera Digital DSLR/Mirrorless, Tablets, Actioncam dan perangkat lainnya.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Kabel HDMI" data-price="30000">
+                  <span class="angka">30.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
+            </div>
+            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Item 10 -->
+            <div class="alat-item-accordion">
+              <h4>KABEL LAN RJ45 CAT6 - 60M</h4>
+              <p>Kabel Ethernet Cat 6 ini distandarisasi untuk Ethernet dan lapisan fisik jaringan lainnya untuk memberikan kecepatan transfer data yang cepat.</p>
+              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
+                <button class="btn-harga select-package" data-service="Sewa Kabel LAN" data-price="50000">
+                  <span class="angka">50.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>HANDYCAM PANASONIC HC-V385</h4>
-            <p>HC-V385 menggabungkan perekaman video Full 1080p HD, foto diam 10 megapiksel dan lensa zoom optik 50x yang kuat. Sensor MOS 1/5.8" 8.51 megapiksel sensitivitas cahaya rendah tinggi lanjut.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Handycam" data-price="150000">
-                <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kategori: PERANGKAT PENDUKUNG -->
-        <h3 class="kategori-judul" style="margin-top: 50px;">Perangkat Pendukung & Audio</h3>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>BLACKMAGIC ATEM MINI PRO</h4>
-            <p>ATEM Mini Pro ISO HDMI Live Stream Switcher dari Blackmagic Design adalah pengubah produksi langsung empat input dengan panel kontrol terintegrasi yang dirancang untuk streaming langsung multikamera.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Atem Mini Pro" data-price="500000">
-                <span class="angka">500.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>ELGATO HD60 X CAPTURE CARD 4K</h4>
-            <p>Elgato HD60 X external capture card USB 3.0 berperforma tinggi untuk streaming dan merekam gameplay 4K. Teknologi low-latency dengan passthrough hingga 4K60 HDR, VRR.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Elgato HD60 X" data-price="100000">
-                <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>FOCUSRITE SCARLETT SOLO 4TH GEN</h4>
-            <p>Scarlett Solo memudahkan Anda merekam dan merilis lagu. Preamp mikrofon ultra-rendah noise. Konverter kelas studio dengan rentang dinamis 120dB.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Focusrite" data-price="100000">
-                <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>SOUNDCARD BEHRINGER UMC202HD</h4>
-            <p>Behringer U-Phoria UMC202HD 2x2 USB 2.0 Audio Interface with 2 MIDAS Preamps, and Phantom Power. 2-channel, 2-input interface untuk Mac atau Windows PC.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Behringer UMC202HD" data-price="100000">
-                <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Kategori: AKSESORIS & JARINGAN -->
-        <h3 class="kategori-judul" style="margin-top: 50px;">Aksesoris, Jaringan & Lainnya</h3>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>INTERCOM MAGNUSTEK XTALK</h4>
-            <p>MAGNUSTEK Xtalk X5 adalah headset interkom nirkabel yang menetapkan standar baru untuk komunikasi tim, memastikan keamanan dan keandalan yang tak tertandingi.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Intercom" data-price="300000">
-                <span class="angka">300.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>WIRELESS HDMI VIDEO TRANSMITTER</h4>
-            <p>Transmission range up to 200M. Jarak transmisi hingga 200M, transmisi lancar dan stabil. Cocok digunakan untuk shooting, streaming, meeting, seminar.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Wireless HDMI" data-price="150000">
-                <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>DJI RS 4 MINI GIMBAL STABILIZER</h4>
-            <p>Stabilizer gimbal satu tangan yang ringan dan mampu menahan beban hingga 2 kg. Dilengkapi dengan pelepasan tunggal dan penguncian algoritma stabilitas.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Gimbal" data-price="200000">
-                <span class="angka">200.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-        
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>HUAWEI ROUTER 4G B818-263</h4>
-            <p>Huawei B818 Wireless Gateway adalah gerbang nirkabel tercepat 4G+ untuk pengguna di negara tempat tinggal yang menyediakan akses data dan layanan suara yang beragam dan fleksibel bagi pengguna.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Router Huawei" data-price="100000">
-                <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>MIDI M-VAVE SMC-PAD</h4>
-            <p>M-VAVE SMC-PAD adalah pengontrol MIDI portabel yang dirancang untuk musisi yang mencari alat yang ringkas dan serbaguna untuk produksi dan pertunjukan musik.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Midi M-VAVE" data-price="150000">
-                <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>BAFO HDMI EXTENDER 4 PORT</h4>
-            <p>HDMI Splitter Extender adalah produk untuk membagi dan memperluas sinyal HDMI. Menggunakan CAT6 tunggal atau kabel ethernet berkualitas tinggi hingga 60 meter.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Bafo 4 Port" data-price="200000">
-                <span class="angka">200.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>BAFO HDMI EXTENDER</h4>
-            <p>HDMI Splitter Extender adalah produk untuk membagi dan memperluas sinyal HDMI. Menggunakan CAT6 tunggal atau kabel ethernet berkualitas tinggi hingga 60 meter.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Bafo" data-price="100000">
-                <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>VENTION HDMI SPLITTER</h4>
-            <p>Vention 4K Ultra HD adalah alat pembagi sinyal HDMI yang memungkinkan Anda menampilkan sinyal audio dan video dari 1 perangkat sumber secara bersamaan.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Vention Splitter" data-price="50000">
-                <span class="angka">50.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>KABEL HDMI VENTION V2.0 20M</h4>
-            <p>Kabel Vention HDMI Male to Male merupakan kabel koneksi kamera Digital DSLR/Mirrorless, Tablets, Actioncam dan perangkat lainnya.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Kabel HDMI" data-price="30000">
-                <span class="angka">30.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="alat-item">
-          <div class="alat-info">
-            <h4>KABEL LAN RJ45 CAT6 - 60M</h4>
-            <p>Kabel Ethernet Cat 6 ini distandarisasi untuk Ethernet dan lapisan fisik jaringan lainnya untuk memberikan kecepatan transfer data yang cepat.</p>
-            <div class="alat-harga">
-              <button class="btn-harga-merah select-package" data-service="Sewa Kabel LAN" data-price="50000">
-                <span class="angka">50.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        </details>
 
       </div>
     </div>
