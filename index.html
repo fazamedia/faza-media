@@ -40,7 +40,7 @@
       </nav>
 
       <a href="#booking" class="btn btn-primary nav-cta">Booking Sekarang</a>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -160,7 +160,7 @@
               <li>Profesional Operator</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga hemat select-package" data-service="Hemat 1 Kamera" data-price="500000">
+              <button type="button" class="btn-harga hemat select-package" data-service="Hemat 1 Kamera" data-price="500000">
                 <span class="angka">500.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
@@ -184,7 +184,7 @@
               <li>Profesional Operator</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga hemat select-package" data-service="Hemat 2 Kamera" data-price="1000000">
+              <button type="button" class="btn-harga hemat select-package" data-service="Hemat 2 Kamera" data-price="1000000">
                 <span class="angka">1.000.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
@@ -207,7 +207,7 @@
               <li>Modem Huawei 5G</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Exclusive 1 Kamera" data-price="650000">
+              <button type="button" class="btn-harga select-package" data-service="Exclusive 1 Kamera" data-price="650000">
                 <span class="angka">650.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
@@ -231,7 +231,7 @@
               <li>Profesional Operator</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Exclusive 2 Kamera" data-price="1500000">
+              <button type="button" class="btn-harga select-package" data-service="Exclusive 2 Kamera" data-price="1500000">
                 <span class="angka">1.500.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
@@ -257,7 +257,7 @@
               <li>Wireles HDMI</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Exclusive 3 Kamera" data-price="2300000">
+              <button type="button" class="btn-harga select-package" data-service="Exclusive 3 Kamera" data-price="2300000">
                 <span class="angka">2.300.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
@@ -284,7 +284,7 @@
               <li>Wireles HDMI</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Exclusive 4 Kamera" data-price="3000000">
+              <button type="button" class="btn-harga select-package" data-service="Exclusive 4 Kamera" data-price="3000000">
                 <span class="angka">3.000.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
@@ -312,7 +312,7 @@
               <li>Wireles HDMI</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Exclusive 4 Kamera + Drone" data-price="4000000">
+              <button type="button" class="btn-harga select-package" data-service="Exclusive 4 Kamera + Drone" data-price="4000000">
                 <span class="angka">4.000.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
@@ -359,7 +359,7 @@
           </div>
           <div class="field">
             <label for="whatsapp">Nomor WhatsApp</label>
-            <input type="tel" id="whatsapp" name="whatsapp" required placeholder="081232072537" />
+            <input type="tel" id="whatsapp" name="whatsapp" required placeholder="081232072537" inputmode="numeric" pattern="[0-9+\-\s]{8,}" />
           </div>
           <div class="field">
             <label for="event">Jenis event</label>
@@ -413,9 +413,9 @@
         <p>Salin ringkasan di bawah, lalu kirim ke tim kami lewat WhatsApp agar jadwal cepat dikonfirmasi.</p>
         <pre id="summaryText"></pre>
         <div class="modal-actions">
-          <button class="btn btn-outline" id="copyBtn">Salin Ringkasan</button>
+          <button type="button" class="btn btn-outline" id="copyBtn">Salin Ringkasan</button>
           <a class="btn btn-primary" id="waBtn" href="#" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
-          <button class="btn btn-ghost" id="closeModal">Tutup</button>
+          <button type="button" class="btn btn-ghost" id="closeModal">Tutup</button>
         </div>
       </div>
     </div>
@@ -429,8 +429,14 @@
         <p>Ada pertanyaan sebelum booking? Hubungi kami langsung atau kunjungi studio kami.</p>
         <p class="muted">Respon tercepat, Senin–Sabtu 09.00–18.00 WIB.</p>
         <div class="contact-cards">
-          <div class="contact-card"><h4>WhatsApp</h4><p><a href="https://wa.me/081232072537" target="_blank" rel="noopener">081232072537</a></p></div>
-          <div class="contact-card"><h4>Email</h4><p><a href="mailto:Faizalarief450@gmail.com">fazamedia.id</a></p></div>
+          <div class="contact-card">
+            <h4>WhatsApp</h4>
+            <p><a href="https://wa.me/6281232072537" target="_blank" rel="noopener">+62 812-3207-2537</a></p>
+          </div>
+          <div class="contact-card">
+            <h4>Email</h4>
+            <p><a href="mailto:Faizalarief450@gmail.com">fazamedia.id</a></p>
+          </div>
           <div class="contact-card">
             <h4>Studio</h4>
             <p>
@@ -441,7 +447,10 @@
               <small>Kunjungan dengan janji temu.</small>
             </p>
           </div>
-          <div class="contact-card"><h4>Portofolio</h4><p><a href="https://www.youtube.com/live/AcqOlhURTeU?si=50Vj6Np5i2TgYV5b" target="_blank" rel="noopener">Lihat portofolio terbaru →</a></p></div>
+          <div class="contact-card">
+            <h4>Portofolio</h4>
+            <p><a href="https://www.youtube.com/live/AcqOlhURTeU?si=50Vj6Np5i2TgYV5b" target="_blank" rel="noopener">Lihat portofolio terbaru →</a></p>
+          </div>
         </div>
       </div>
     </div>

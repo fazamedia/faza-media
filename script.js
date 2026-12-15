@@ -106,6 +106,7 @@ const copyBtn = document.getElementById('copyBtn');
 const closeModal = document.getElementById('closeModal');
 
 // ✅ Nomor WhatsApp resmi Faza Media (format internasional tanpa tanda +)
+// Link dasar: https://wa.me/6281232072537
 const WA_NUMBER = '6281232072537';
 
 form.addEventListener('submit', (e) => {
