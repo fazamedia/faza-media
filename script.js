@@ -5,20 +5,24 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 20);
-});
+}, { passive: true });
 
 // ===== Hamburger menu =====
 const hamburger = document.getElementById('hamburger');
 const navLinks = document.getElementById('navLinks');
 hamburger.addEventListener('click', () => {
-  navLinks.classList.toggle('open');
+  const isOpen = navLinks.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 });
 navLinks.querySelectorAll('a').forEach((a) =>
-  a.addEventListener('click', () => navLinks.classList.remove('open'))
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  })
 );
 
 // ===== Format Rupiah =====
-const rupiah = (n) => 'Rp' + n.toLocaleString('id-ID');
+const rupiah = (n) => 'Rp' + Number(n).toLocaleString('id-ID');
 
 // ===== Elemen form =====
 const paketSelect = document.getElementById('paket');
@@ -29,13 +33,21 @@ const sumHarga = document.getElementById('sumHarga');
 const sumExtra = document.getElementById('sumExtra');
 const sumTotal = document.getElementById('sumTotal');
 
+// Set tanggal minimal = hari ini
+const tanggalInput = document.getElementById('tanggal');
+if (tanggalInput) {
+  const today = new Date().toISOString().split('T')[0];
+  tanggalInput.setAttribute('min', today);
+}
+
 function hitungEstimasi() {
   const selectedOption = paketSelect.options[paketSelect.selectedIndex];
-  const paketName = selectedOption.value;
+  const paketName = selectedOption.value === 'Custom' ? 'Belum Dipilih' : selectedOption.value;
   const hargaSatuan = parseInt(selectedOption.getAttribute('data-price')) || 0;
 
   let durasi = parseInt(durasiInput.value) || 1;
   if (durasi < 1) durasi = 1;
+  if (durasi > 24) durasi = 24;
 
   let biayaExtra = 0;
   if (durasi > 4 && hargaSatuan > 0) {
@@ -59,7 +71,8 @@ hitungEstimasi();
 
 // ===== Tombol "Pilih Paket" =====
 document.querySelectorAll('.select-package').forEach((btn) => {
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation(); // cegah toggle <details>
     const namaAlat = btn.dataset.service;
     const harga = btn.dataset.price;
 
@@ -92,7 +105,8 @@ const waBtn = document.getElementById('waBtn');
 const copyBtn = document.getElementById('copyBtn');
 const closeModal = document.getElementById('closeModal');
 
-const WA_NUMBER = '6285113715101';
+// ✅ Nomor WhatsApp resmi Faza Media (format internasional tanpa tanda +)
+const WA_NUMBER = '6281232072537';
 
 form.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -122,6 +136,7 @@ Mohon konfirmasi jadwalnya. Terima kasih!`;
   waBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(ringkasan)}`;
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
+  closeModal.focus();
 });
 
 copyBtn.addEventListener('click', async () => {
@@ -140,38 +155,46 @@ copyBtn.addEventListener('click', async () => {
   }
 });
 
-closeModal.addEventListener('click', () => {
+function closeModalFn() {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
-});
+}
+closeModal.addEventListener('click', closeModalFn);
 modal.addEventListener('click', (e) => {
-  if (e.target === modal) {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-  }
+  if (e.target === modal) closeModalFn();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modal.classList.contains('open')) closeModalFn();
 });
 
-// ===== Animasi reveal sederhana =====
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-        observer.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
-document.querySelectorAll('.section, .price-card, .flow-step, .stat-card, .paket-card').forEach((el) => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(20px)';
-  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-  observer.observe(el);
-});
+// ===== Animasi reveal sederhana (dengan fallback) =====
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.section, .price-card, .flow-step, .stat-card, .paket-card').forEach((el) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+} else {
+  document.querySelectorAll('.section, .price-card, .flow-step, .stat-card, .paket-card').forEach((el) => {
+    el.style.opacity = '1';
+    el.style.transform = 'none';
+  });
+}
 
-// ===== HERO VIDEO PLAYER (REDIRECT KE LINK YOUTUBE) =====
+// ===== HERO VIDEO PLAYER =====
 const heroPlayer = document.getElementById('heroPlayer');
 const camButtons = document.querySelectorAll('.cam-row .cam');
 
@@ -249,28 +272,23 @@ function renderThumbnail(videoUrl, showSlideBtns) {
 function slideVideo(step) {
   const list = videoLists[activeCategory];
   if (list.length <= 1) return;
-
   currentIndex = (currentIndex + step + list.length) % list.length;
-  const newUrl = list[currentIndex];
-
-  renderThumbnail(newUrl, true);
+  renderThumbnail(list[currentIndex], true);
 }
 
-activeCategory = 'islamic';
-currentIndex = 0;
-renderThumbnail(videoLists[activeCategory][0], true);
+function setActiveCategory(category) {
+  activeCategory = category;
+  currentIndex = 0;
+  camButtons.forEach((b) => {
+    b.classList.toggle('active', b.dataset.category === category);
+  });
+  const list = videoLists[category];
+  renderThumbnail(list[0], list.length > 1);
+}
 
 camButtons.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    camButtons.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    activeCategory = btn.dataset.category;
-    currentIndex = 0;
-
-    const list = videoLists[activeCategory];
-    const showSlides = list.length > 1;
-
-    renderThumbnail(list[currentIndex], showSlides);
-  });
+  btn.addEventListener('click', () => setActiveCategory(btn.dataset.category));
 });
+
+// Inisialisasi
+setActiveCategory('islamic');
