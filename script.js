@@ -29,40 +29,23 @@ const sumHarga = document.getElementById('sumHarga');
 const sumExtra = document.getElementById('sumExtra');
 const sumTotal = document.getElementById('sumTotal');
 
-// Setup data harga per paket
-const paketInfo = {
-  "Hemat 1 Kamera": 500000,
-  "Hemat 2 Kamera": 1000000,
-  "Paket 1 Kamera Exclusive": 650000,
-  "Paket 2 Kamera Exclusive": 1500000,
-  "Paket 3 Kamera Exclusive": 2300000,
-  "Paket 4 Kamera Exclusive": 3000000,
-  "Paket 4 Kamera + Drone Exclusive": 4000000,
-  "Sewa Alat / Lainnya": 0,
-  "Custom": 0
-};
-
 function hitungEstimasi() {
   const selectedOption = paketSelect.options[paketSelect.selectedIndex];
   const paketName = selectedOption.value;
   const hargaSatuan = parseInt(selectedOption.getAttribute('data-price')) || 0;
-  
+
   let durasi = parseInt(durasiInput.value) || 1;
   if (durasi < 1) durasi = 1;
 
-  // Biaya extra per jam/hari = Rp100.000 (Misal).
   let biayaExtra = 0;
-  if (durasi > 1 && hargaSatuan > 0 && paketName.includes("Sewa")) {
-      biayaExtra = (durasi - 1) * hargaSatuan;
-  } else if (durasi > 4 && hargaSatuan > 0 && !paketName.includes("Sewa")) {
-      // Jika Live Streaming lewat 4 jam, kena biaya extra 100rb/jam
-      biayaExtra = (durasi - 4) * 100000;
+  if (durasi > 4 && hargaSatuan > 0) {
+    biayaExtra = (durasi - 4) * 100000;
   }
 
   const total = hargaSatuan + biayaExtra;
 
   sumPaket.textContent = paketName;
-  sumDurasi.textContent = durasi + ' jam/hari';
+  sumDurasi.textContent = durasi + ' jam';
   sumHarga.textContent = rupiah(hargaSatuan);
   sumExtra.textContent = rupiah(biayaExtra);
   sumTotal.textContent = rupiah(total);
@@ -70,32 +53,30 @@ function hitungEstimasi() {
   return { paket: paketName, durasi, harga: hargaSatuan, biayaExtra, total };
 }
 
-// Event listener kalkulator
 paketSelect.addEventListener('change', hitungEstimasi);
 durasiInput.addEventListener('input', hitungEstimasi);
 hitungEstimasi();
 
-// ===== Tombol "Sewa" / "Pilih Paket" =====
+// ===== Tombol "Pilih Paket" =====
 document.querySelectorAll('.select-package').forEach((btn) => {
   btn.addEventListener('click', () => {
     const namaAlat = btn.dataset.service;
     const harga = btn.dataset.price;
-    
-    // Cari opsi di dropdown yang cocok, jika tidak ada tambahkan baru
+
     let found = false;
     for (let i = 0; i < paketSelect.options.length; i++) {
-        if (paketSelect.options[i].value === namaAlat) {
-            paketSelect.selectedIndex = i;
-            found = true;
-            break;
-        }
+      if (paketSelect.options[i].value === namaAlat) {
+        paketSelect.selectedIndex = i;
+        found = true;
+        break;
+      }
     }
-    
+
     if (!found) {
-        const newOption = new Option(namaAlat, namaAlat);
-        newOption.setAttribute('data-price', harga);
-        paketSelect.add(newOption);
-        paketSelect.value = namaAlat;
+      const newOption = new Option(namaAlat, namaAlat);
+      newOption.setAttribute('data-price', harga);
+      paketSelect.add(newOption);
+      paketSelect.value = namaAlat;
     }
 
     hitungEstimasi();
@@ -111,7 +92,6 @@ const waBtn = document.getElementById('waBtn');
 const copyBtn = document.getElementById('copyBtn');
 const closeModal = document.getElementById('closeModal');
 
-// GANTI nomor WA di bawah dengan nomor Faza Media
 const WA_NUMBER = '6285113715101';
 
 form.addEventListener('submit', (e) => {
@@ -129,8 +109,8 @@ Nama: ${nama}
 WhatsApp: ${wa}
 Jenis Event: ${event}
 Tanggal: ${tanggal}
-Paket/Alat: ${data.paket}
-Durasi: ${data.durasi} jam/hari
+Paket: ${data.paket}
+Durasi: ${data.durasi} jam
 Harga Dasar: ${rupiah(data.harga)}
 Tambahan: ${rupiah(data.biayaExtra)}
 Total Estimasi: ${rupiah(data.total)}
@@ -144,7 +124,6 @@ Mohon konfirmasi jadwalnya. Terima kasih!`;
   modal.setAttribute('aria-hidden', 'false');
 });
 
-// Copy ringkasan
 copyBtn.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(summaryText.textContent);
@@ -161,7 +140,6 @@ copyBtn.addEventListener('click', async () => {
   }
 });
 
-// Tutup modal
 closeModal.addEventListener('click', () => {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
@@ -186,9 +164,113 @@ const observer = new IntersectionObserver(
   },
   { threshold: 0.12 }
 );
-document.querySelectorAll('.section, .price-card, .flow-step, .stat-card, .paket-card, .alat-item').forEach((el) => {
+document.querySelectorAll('.section, .price-card, .flow-step, .stat-card, .paket-card').forEach((el) => {
   el.style.opacity = '0';
   el.style.transform = 'translateY(20px)';
   el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
   observer.observe(el);
+});
+
+// ===== HERO VIDEO PLAYER (REDIRECT KE LINK YOUTUBE) =====
+const heroPlayer = document.getElementById('heroPlayer');
+const camButtons = document.querySelectorAll('.cam-row .cam');
+
+const videoLists = {
+  event: [
+    'https://www.youtube.com/live/p3NvuW3qAAo?si=Xlii_17i53YE-fXO',
+    'https://www.youtube.com/live/kMv72n3INxo?si=-aV8OEoThX7vzJmn',
+    'https://www.youtube.com/live/c93pusBiTZc?si=vSezK6aKkhYB8yYZ'
+  ],
+  islamic: [
+    'https://www.youtube.com/live/tiYQYbifkjw?si=tnCakW1kziLDUvzt',
+    'https://www.youtube.com/live/YKNHDgJXR0w?si=9VFRMXqYGp7eTIIC',
+    'https://www.youtube.com/live/AcqOlhURTeU?si=50Vj6Np5i2TgYV5b'
+  ],
+  wedding: [
+    'https://www.youtube.com/live/V9k1wr94EyY?si=xcqekzMMOYquJfXr',
+    'https://www.youtube.com/live/MD0j1PLJts4?si=ls1KMNtOy7uW_nkP',
+    'https://www.youtube.com/live/WzPN0CaGGic?si=dEhrEqrUxoW1uEf7'
+  ]
+};
+
+let activeCategory = 'islamic';
+let currentIndex = 0;
+
+function extractVideoId(url) {
+  const match = url.match(/(?:youtu\.be\/|v=|\/live\/|\/embed\/)([^?&/]+)/);
+  return match ? match[1] : '';
+}
+
+function renderThumbnail(videoUrl, showSlideBtns) {
+  const videoId = extractVideoId(videoUrl);
+
+  heroPlayer.innerHTML = `
+    <img
+      src="https://img.youtube.com/vi/${videoId}/maxresdefault.jpg"
+      alt="Thumbnail YouTube"
+      class="youtube-thumb"
+      id="heroThumb"
+      onerror="this.onerror=null; this.src='https://img.youtube.com/vi/${videoId}/hqdefault.jpg';"
+    />
+    <div class="play-button" id="heroPlayBtn" role="button" aria-label="Putar video">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+    ${showSlideBtns ? `
+      <button class="slide-btn slide-left" id="slideLeft" aria-label="Video sebelumnya">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
+      <button class="slide-btn slide-right" id="slideRight" aria-label="Video berikutnya">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+      </button>
+    ` : ''}
+  `;
+
+  const playBtn = document.getElementById('heroPlayBtn');
+  playBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    window.open(videoUrl, '_blank', 'noopener');
+  });
+
+  if (showSlideBtns) {
+    const leftBtn = document.getElementById('slideLeft');
+    const rightBtn = document.getElementById('slideRight');
+
+    leftBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      slideVideo(-1);
+    });
+    rightBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      slideVideo(1);
+    });
+  }
+}
+
+function slideVideo(step) {
+  const list = videoLists[activeCategory];
+  if (list.length <= 1) return;
+
+  currentIndex = (currentIndex + step + list.length) % list.length;
+  const newUrl = list[currentIndex];
+
+  renderThumbnail(newUrl, true);
+}
+
+activeCategory = 'islamic';
+currentIndex = 0;
+renderThumbnail(videoLists[activeCategory][0], true);
+
+camButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    camButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    activeCategory = btn.dataset.category;
+    currentIndex = 0;
+
+    const list = videoLists[activeCategory];
+    const showSlides = list.length > 1;
+
+    renderThumbnail(list[currentIndex], showSlides);
+  });
 });

@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faza Media — Live Streaming & Sewa Alat Multimedia</title>
+  <title>Faza Media — Live Streaming Profesional</title>
   <link rel="icon" type="image/png" href="logo.png" />
-  <meta name="description" content="Faza Media menyediakan layanan live streaming event profesional dan penyewaan alat multimedia: kamera, audio, dan aksesoris broadcast di Banyuwangi." />
+  <meta name="description" content="Faza Media menyediakan layanan live streaming event profesional di Banyuwangi." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -18,22 +19,20 @@
       <a href="#home" class="logo">
         <img src="logo.png" alt="Faza Media Logo" class="logo-img" />
       </a>
-      
-      <!-- MENU NAVIGASI -->
+
       <nav class="nav-links" id="navLinks">
         <div class="dropdown">
           <a href="#layanan" class="dropbtn">Paket Live <span class="arrow">▼</span></a>
           <div class="dropdown-content">
             <a href="#layanan">Hemat 1 Kamera</a>
             <a href="#layanan">Hemat 2 Kamera</a>
-            <a href="#layanan">Paket 1 Kamera</a>
-            <a href="#layanan">Paket 2 Kamera</a>
-            <a href="#layanan">Paket 3 Kamera</a>
-            <a href="#layanan">Paket 4 Kamera</a>
-            <a href="#layanan">Paket 4 + Drone</a>
+            <a href="#layanan">Exclusive 1 Kamera</a>
+            <a href="#layanan">Exclusive 2 Kamera</a>
+            <a href="#layanan">Exclusive 3 Kamera</a>
+            <a href="#layanan">Exclusive 4 Kamera</a>
+            <a href="#layanan">Exclusive 4 Kamera - Drone</a>
           </div>
         </div>
-        <a href="#sewa-alat">Sewa Alat</a>
         <a href="#alur">Alur Booking</a>
         <a href="#booking">Booking</a>
         <a href="#kontak">Kontak</a>
@@ -51,7 +50,7 @@
   <section class="hero" id="home">
     <div class="container hero-inner">
       <div class="hero-text">
-        <span class="badge">🎥 Live Streaming & Multimedia Profesional</span>
+        <span class="badge">🎥 Live Streaming Profesional</span>
         <h1>Siaran langsung event kamu, <em>berkualitas broadcast</em>.</h1>
         <p>
           Faza Media membantu event, seminar, konser, dan ibadah Anda tampil
@@ -68,25 +67,36 @@
           <div><strong>5+</strong><span>Tahun Pengalaman</span></div>
         </div>
       </div>
-      
-      <!-- HERO VISUAL (DENGAN VIDEO PORTOFOLIO) -->
+
+      <!-- HERO VISUAL -->
       <div class="hero-visual">
         <div class="hero-card">
           <div class="live-dot"></div>
           <span class="live-label">LIVE</span>
           <div class="hero-card-body">
-            <a href="https://www.youtube.com/live/AcqOlhURTeU?si=UAx9sH7bt2oVy_Ro" target="_blank" rel="noopener" class="screen-link">
-              <div class="screen">
-                <img src="https://img.youtube.com/vi/AcqOlhURTeU/maxresdefault.jpg" alt="Portofolio Live Streaming Faza Media" class="youtube-thumb">
-                <div class="play-button">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                </div>
+            <div class="screen" id="heroPlayer">
+              <img
+                src="https://img.youtube.com/vi/tiYQYbifkjw/maxresdefault.jpg"
+                alt="Thumbnail YouTube"
+                class="youtube-thumb"
+                id="heroThumb"
+              />
+              <div class="play-button" id="heroPlayBtn" role="button" aria-label="Putar video">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
               </div>
-            </a>
+
+              <button class="slide-btn slide-left" id="slideLeft" aria-label="Video sebelumnya">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+              </button>
+              <button class="slide-btn slide-right" id="slideRight" aria-label="Video berikutnya">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+              </button>
+            </div>
+
             <div class="cam-row">
-              <span class="cam">CAM 1</span>
-              <span class="cam active">CAM 2</span>
-              <span class="cam">CAM 3</span>
+              <button class="cam" data-category="event" data-video="p3NvuW3qAAo">(EVENT)</button>
+              <button class="cam active" data-category="islamic" data-video="tiYQYbifkjw">(ISLAMIC)</button>
+              <button class="cam" data-category="wedding" data-video="V9k1wr94EyY">(WEDDING)</button>
             </div>
           </div>
         </div>
@@ -101,7 +111,7 @@
         <h2>Kami adalah <span class="accent">Faza Media</span>.</h2>
         <p>
           Berbasis di Banyuwangi, Faza Media adalah penyedia layanan
-          <strong>live streaming event</strong> dan <strong>sewa alat multimedia</strong> yang berdedikasi membuat siaran
+          <strong>live streaming event</strong> yang berdedikasi membuat siaran
           Anda tampil rapi, stabil, dan profesional.
         </p>
         <p>
@@ -113,7 +123,6 @@
           <li>✔ Multikamera &amp; multicam switching</li>
           <li>✔ Audio jernih dari mixer profesional</li>
           <li>✔ Streaming ke berbagai platform sekaligus</li>
-          <li>✔ Sewa alat multimedia harian</li>
           <li>✔ Backup internet &amp; peralatan cadangan</li>
         </ul>
       </div>
@@ -135,7 +144,7 @@
       </div>
 
       <div class="paket-list">
-        
+
         <!-- HEMAT 1 KAMERA -->
         <details class="paket-card">
           <summary class="pita-judul abu">
@@ -182,10 +191,10 @@
           </div>
         </details>
 
-        <!-- PAKET 1 EXCLUSIVE -->
+        <!-- EXCLUSIVE 1 KAMERA -->
         <details class="paket-card">
           <summary class="pita-judul">
-            <span class="judul-utama">PAKET 1</span> <span class="judul-sub">Kamera</span>
+            <span class="judul-utama">EXCLUSIVE 1</span> <span class="judul-sub">KAMERA</span>
             <span class="arrow-icon">▼</span>
           </summary>
           <div class="paket-detail">
@@ -198,17 +207,17 @@
               <li>Modem Huawei 5G</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Paket 1 Kamera Exclusive" data-price="650000">
+              <button class="btn-harga select-package" data-service="Exclusive 1 Kamera" data-price="650000">
                 <span class="angka">650.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
           </div>
         </details>
 
-        <!-- PAKET 2 EXCLUSIVE -->
+        <!-- EXCLUSIVE 2 KAMERA -->
         <details class="paket-card">
           <summary class="pita-judul">
-            <span class="judul-utama">PAKET 2</span> <span class="judul-sub">Kamera</span>
+            <span class="judul-utama">EXCLUSIVE 2</span> <span class="judul-sub">KAMERA</span>
             <span class="arrow-icon">▼</span>
           </summary>
           <div class="paket-detail">
@@ -222,17 +231,17 @@
               <li>Profesional Operator</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Paket 2 Kamera Exclusive" data-price="1500000">
+              <button class="btn-harga select-package" data-service="Exclusive 2 Kamera" data-price="1500000">
                 <span class="angka">1.500.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
           </div>
         </details>
 
-        <!-- PAKET 3 EXCLUSIVE -->
+        <!-- EXCLUSIVE 3 KAMERA -->
         <details class="paket-card">
           <summary class="pita-judul">
-            <span class="judul-utama">PAKET 3</span> <span class="judul-sub">Kamera</span>
+            <span class="judul-utama">EXCLUSIVE 3</span> <span class="judul-sub">KAMERA</span>
             <span class="arrow-icon">▼</span>
           </summary>
           <div class="paket-detail">
@@ -248,17 +257,17 @@
               <li>Wireles HDMI</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Paket 3 Kamera Exclusive" data-price="2300000">
+              <button class="btn-harga select-package" data-service="Exclusive 3 Kamera" data-price="2300000">
                 <span class="angka">2.300.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
           </div>
         </details>
 
-        <!-- PAKET 4 EXCLUSIVE -->
+        <!-- EXCLUSIVE 4 KAMERA -->
         <details class="paket-card">
           <summary class="pita-judul">
-            <span class="judul-utama">PAKET 4</span> <span class="judul-sub">Kamera</span>
+            <span class="judul-utama">EXCLUSIVE 4</span> <span class="judul-sub">KAMERA</span>
             <span class="arrow-icon">▼</span>
           </summary>
           <div class="paket-detail">
@@ -275,17 +284,17 @@
               <li>Wireles HDMI</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Paket 4 Kamera Exclusive" data-price="3000000">
+              <button class="btn-harga select-package" data-service="Exclusive 4 Kamera" data-price="3000000">
                 <span class="angka">3.000.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
           </div>
         </details>
 
-        <!-- PAKET 4 EXCLUSIVE + DRONE -->
+        <!-- EXCLUSIVE 4 KAMERA - DRONE -->
         <details class="paket-card">
           <summary class="pita-judul double">
-            <span class="judul-utama">PAKET 4</span> <span class="judul-sub">Drone DJI<br>Kamera</span>
+            <span class="judul-utama">EXCLUSIVE 4 KAMERA - DRONE</span>
             <span class="arrow-icon">▼</span>
           </summary>
           <div class="paket-detail">
@@ -303,7 +312,7 @@
               <li>Wireles HDMI</li>
             </ul>
             <div class="harga-wrap">
-              <button class="btn-harga select-package" data-service="Paket 4 Kamera + Drone Exclusive" data-price="4000000">
+              <button class="btn-harga select-package" data-service="Exclusive 4 Kamera + Drone" data-price="4000000">
                 <span class="angka">4.000.000</span> <span class="slash">/</span> <span class="durasi">Durasi Live 4 jam</span>
               </button>
             </div>
@@ -314,266 +323,6 @@
 
       <div class="catatan-harga">
         <p>Harga atau ketentuan diatas bukanlah harga mati<br>dan masih bisa dirubah melalui diskusi.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== SEWA ALAT MULTIMEDIA (MODEL ACCORDION SEPERTI GAMBAR) ===== -->
-  <section class="section sewa-alat" id="sewa-alat" style="background: var(--bg-2); border-top: 1px solid var(--border);">
-    <div class="container">
-      <div class="section-head">
-        <h2>Pricelist Sewa Alat Multimedia</h2>
-        <p>Faza Media menjadi pilihan yang tepat bagi Anda yang ingin mengabadikan momen. Tersedia berbagai macam alat produksi multimedia dengan kualitas terbaik.</p>
-      </div>
-
-      <div class="paket-list">
-
-        <!-- KATEGORI: KAMERA -->
-        <details class="paket-card">
-          <summary class="pita-judul custom-title">
-            <span class="judul-utama">KAMERA</span> 
-            <span class="ampersand">&</span> 
-            <span class="judul-sub">CAMCORDER</span>
-            <span class="arrow-icon">▼</span>
-          </summary>
-          <div class="paket-detail" style="text-align: left;">
-            <!-- Item 1 -->
-            <div class="alat-item-accordion">
-              <h4>KAMERA PTZ CMOS 4K 60FPS</h4>
-              <p>Kamera PTZ 4K Pelacakan Otomatis dengan Output Streaming 3G-SDI, HDMI, USB, dan IP secara bersamaan. Lensa 60°, zoom optic 30X, 4Kp60 UHD, Mendukung NDI HX2, Mendukung PoE.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Kamera PTZ" data-price="350000">
-                  <span class="angka">350.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-            
-            <!-- Item 2 -->
-            <div class="alat-item-accordion">
-              <h4>SONY PXW-Z90 4K HDR CAMCORDER</h4>
-              <p>Sony Camcorder PXW-Z90 adalah camcorder dari Sony menawarkan kualitas siaran 4K dengan fitur-fitur canggih seperti fokus otomatis berkecepatan tinggi, ultra kecepatan HDR instan, hingga 960fps Super slow-motion dan streaming pada 2.4GHz atau 5GHz dengan QoS.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Sony Z90" data-price="300000">
-                  <span class="angka">300.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 3 -->
-            <div class="alat-item-accordion">
-              <h4>SONY ALPHA A6300 MIRRORLESS</h4>
-              <p>Sony merilis salah satu produk kamera mirrorless-nya, yaitu Sony Alpha 6300. Dipersenjatai dengan perpaduan antara sensor CMOS Exmor 24,2 MP10 dan prosesor gambar BIONZ X.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Sony A6300" data-price="250000">
-                  <span class="angka">250.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 4 -->
-            <div class="alat-item-accordion">
-              <h4>HANDYCAM PANASONIC HC-V385</h4>
-              <p>HC-V385 menggabungkan perekaman video Full 1080p HD, foto diam 10 megapiksel dan lensa zoom optik 50x yang kuat. Sensor MOS 1/5.8" 8.51 megapiksel sensitivitas cahaya rendah tinggi lanjut.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Handycam" data-price="150000">
-                  <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </details>
-
-        <!-- KATEGORI: PERANGKAT PENDUKUNG -->
-        <details class="paket-card">
-          <summary class="pita-judul custom-title">
-            <span class="judul-utama">AUDIO</span> 
-            <span class="ampersand">&</span> 
-            <span class="judul-sub">PENDUKUNG</span>
-            <span class="arrow-icon">▼</span>
-          </summary>
-          <div class="paket-detail" style="text-align: left;">
-            <!-- Item 1 -->
-            <div class="alat-item-accordion">
-              <h4>BLACKMAGIC ATEM MINI PRO</h4>
-              <p>ATEM Mini Pro ISO HDMI Live Stream Switcher dari Blackmagic Design adalah pengubah produksi langsung empat input dengan panel kontrol terintegrasi yang dirancang untuk streaming langsung multikamera.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Atem Mini Pro" data-price="500000">
-                  <span class="angka">500.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-            
-            <!-- Item 2 -->
-            <div class="alat-item-accordion">
-              <h4>ELGATO HD60 X CAPTURE CARD 4K</h4>
-              <p>Elgato HD60 X external capture card USB 3.0 berperforma tinggi untuk streaming dan merekam gameplay 4K. Teknologi low-latency dengan passthrough hingga 4K60 HDR, VRR.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Elgato HD60 X" data-price="100000">
-                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 3 -->
-            <div class="alat-item-accordion">
-              <h4>FOCUSRITE SCARLETT SOLO 4TH GEN</h4>
-              <p>Scarlett Solo memudahkan Anda merekam dan merilis lagu. Preamp mikrofon ultra-rendah noise. Konverter kelas studio dengan rentang dinamis 120dB.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Focusrite" data-price="100000">
-                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 4 -->
-            <div class="alat-item-accordion">
-              <h4>SOUNDCARD BEHRINGER UMC202HD</h4>
-              <p>Behringer U-Phoria UMC202HD 2x2 USB 2.0 Audio Interface with 2 MIDAS Preamps, and Phantom Power. 2-channel, 2-input interface untuk Mac atau Windows PC.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Behringer UMC202HD" data-price="100000">
-                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </details>
-
-        <!-- KATEGORI: AKSESORIS & JARINGAN -->
-        <details class="paket-card">
-          <summary class="pita-judul custom-title">
-            <span class="judul-utama">AKSESORIS</span> 
-            <span class="ampersand">&</span> 
-            <span class="judul-sub">JARINGAN</span>
-            <span class="arrow-icon">▼</span>
-          </summary>
-          <div class="paket-detail" style="text-align: left;">
-            <!-- Item 1 -->
-            <div class="alat-item-accordion">
-              <h4>INTERCOM MAGNUSTEK XTALK</h4>
-              <p>MAGNUSTEK Xtalk X5 adalah headset interkom nirkabel yang menetapkan standar baru untuk komunikasi tim, memastikan keamanan dan keandalan yang tak tertandingi.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Intercom" data-price="300000">
-                  <span class="angka">300.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-            
-            <!-- Item 2 -->
-            <div class="alat-item-accordion">
-              <h4>WIRELESS HDMI VIDEO TRANSMITTER</h4>
-              <p>Transmission range up to 200M. Jarak transmisi hingga 200M, transmisi lancar dan stabil. Cocok digunakan untuk shooting, streaming, meeting, seminar.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Wireless HDMI" data-price="150000">
-                  <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 3 -->
-            <div class="alat-item-accordion">
-              <h4>DJI RS 4 MINI GIMBAL STABILIZER</h4>
-              <p>Stabilizer gimbal satu tangan yang ringan dan mampu menahan beban hingga 2 kg. Dilengkapi dengan pelepasan tunggal dan penguncian algoritma stabilitas.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Gimbal" data-price="200000">
-                  <span class="angka">200.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 4 -->
-            <div class="alat-item-accordion">
-              <h4>HUAWEI ROUTER 4G B818-263</h4>
-              <p>Huawei B818 Wireless Gateway adalah gerbang nirkabel tercepat 4G+ untuk pengguna di negara tempat tinggal yang menyediakan akses data dan layanan suara yang beragam dan fleksibel bagi pengguna.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Router Huawei" data-price="100000">
-                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 5 -->
-            <div class="alat-item-accordion">
-              <h4>MIDI M-VAVE SMC-PAD</h4>
-              <p>M-VAVE SMC-PAD adalah pengontrol MIDI portabel yang dirancang untuk musisi yang mencari alat yang ringkas dan serbaguna untuk produksi dan pertunjukan musik.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Midi M-VAVE" data-price="150000">
-                  <span class="angka">150.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 6 -->
-            <div class="alat-item-accordion">
-              <h4>BAFO HDMI EXTENDER 4 PORT</h4>
-              <p>HDMI Splitter Extender adalah produk untuk membagi dan memperluas sinyal HDMI. Menggunakan CAT6 tunggal atau kabel ethernet berkualitas tinggi hingga 60 meter.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Bafo 4 Port" data-price="200000">
-                  <span class="angka">200.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 7 -->
-            <div class="alat-item-accordion">
-              <h4>BAFO HDMI EXTENDER</h4>
-              <p>HDMI Splitter Extender adalah produk untuk membagi dan memperluas sinyal HDMI. Menggunakan CAT6 tunggal atau kabel ethernet berkualitas tinggi hingga 60 meter.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Bafo" data-price="100000">
-                  <span class="angka">100.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 8 -->
-            <div class="alat-item-accordion">
-              <h4>VENTION HDMI SPLITTER</h4>
-              <p>Vention 4K Ultra HD adalah alat pembagi sinyal HDMI yang memungkinkan Anda menampilkan sinyal audio dan video dari 1 perangkat sumber secara bersamaan.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Vention Splitter" data-price="50000">
-                  <span class="angka">50.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 9 -->
-            <div class="alat-item-accordion">
-              <h4>KABEL HDMI VENTION V2.0 20M</h4>
-              <p>Kabel Vention HDMI Male to Male merupakan kabel koneksi kamera Digital DSLR/Mirrorless, Tablets, Actioncam dan perangkat lainnya.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Kabel HDMI" data-price="30000">
-                  <span class="angka">30.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-            <hr style="border: none; border-top: 1px dashed #ccc; margin: 20px 0;">
-
-            <!-- Item 10 -->
-            <div class="alat-item-accordion">
-              <h4>KABEL LAN RJ45 CAT6 - 60M</h4>
-              <p>Kabel Ethernet Cat 6 ini distandarisasi untuk Ethernet dan lapisan fisik jaringan lainnya untuk memberikan kecepatan transfer data yang cepat.</p>
-              <div class="harga-wrap" style="justify-content: flex-start; margin-top: 10px;">
-                <button class="btn-harga select-package" data-service="Sewa Kabel LAN" data-price="50000">
-                  <span class="angka">50.000</span> <span class="slash">/</span> <span class="durasi">Hari</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </details>
-
       </div>
     </div>
   </section>
@@ -621,21 +370,20 @@
             <input type="date" id="tanggal" name="tanggal" required />
           </div>
           <div class="field">
-            <label for="paket">Pilihan Paket / Alat</label>
+            <label for="paket">Pilihan Paket</label>
             <select id="paket" name="paket">
-              <option value="Custom" data-price="0">-- Pilih Paket / Alat --</option>
+              <option value="Custom" data-price="0">-- Pilih Paket --</option>
               <option value="Hemat 1 Kamera" data-price="500000">Hemat 1 Kamera</option>
               <option value="Hemat 2 Kamera" data-price="1000000">Hemat 2 Kamera</option>
-              <option value="Paket 1 Kamera Exclusive" data-price="650000">Paket 1 Kamera</option>
-              <option value="Paket 2 Kamera Exclusive" data-price="1500000">Paket 2 Kamera</option>
-              <option value="Paket 3 Kamera Exclusive" data-price="2300000">Paket 3 Kamera</option>
-              <option value="Paket 4 Kamera Exclusive" data-price="3000000">Paket 4 Kamera</option>
-              <option value="Paket 4 Kamera + Drone Exclusive" data-price="4000000">Paket 4 Kamera + Drone</option>
-              <option value="Sewa Alat / Lainnya" data-price="0">Sewa Alat / Lainnya</option>
+              <option value="Exclusive 1 Kamera" data-price="650000">Exclusive 1 Kamera</option>
+              <option value="Exclusive 2 Kamera" data-price="1500000">Exclusive 2 Kamera</option>
+              <option value="Exclusive 3 Kamera" data-price="2300000">Exclusive 3 Kamera</option>
+              <option value="Exclusive 4 Kamera" data-price="3000000">Exclusive 4 Kamera</option>
+              <option value="Exclusive 4 Kamera + Drone" data-price="4000000">Exclusive 4 Kamera - Drone</option>
             </select>
           </div>
           <div class="field">
-            <label for="durasi">Durasi (jam / hari)</label>
+            <label for="durasi">Durasi (jam)</label>
             <input type="number" id="durasi" name="durasi" min="1" max="24" value="4" />
           </div>
           <div class="field full">
@@ -686,14 +434,14 @@
           <div class="contact-card">
             <h4>Studio</h4>
             <p>
-              <a href="https://maps.google.com/?q=Perumahan+GGM+Klatak,+Kalipuro,+Banyuwangi" target="_blank" rel="noopener" style="text-decoration: underline; color: var(--accent);">
+              <a href="https://maps.app.goo.gl/vMUjeYSk1ovbQDcY6" target="_blank" rel="noopener" style="text-decoration: underline; color: var(--accent);">
                 Perumahan GGM Klatak, Kalipuro, Banyuwangi
               </a>
               <br />
               <small>Kunjungan dengan janji temu.</small>
             </p>
           </div>
-          <div class="contact-card"><h4>Portofolio</h4><p><a href="https://www.youtube.com/live/AcqOlhURTeU?si=UAx9sH7bt2oVy_Ro" target="_blank" rel="noopener">Lihat portofolio terbaru →</a></p></div>
+          <div class="contact-card"><h4>Portofolio</h4><p><a href="https://www.youtube.com/live/AcqOlhURTeU?si=50Vj6Np5i2TgYV5b" target="_blank" rel="noopener">Lihat portofolio terbaru →</a></p></div>
         </div>
       </div>
     </div>
@@ -742,7 +490,6 @@
       </div>
       <div class="footer-links">
         <a href="#layanan">Paket Live</a>
-        <a href="#sewa-alat">Sewa Alat</a>
         <a href="#booking">Booking</a>
         <a href="#faq">FAQ</a>
         <a href="#kontak">Kontak</a>
