@@ -102,26 +102,8 @@ button { font-family: inherit; cursor: pointer; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero p { color: var(--muted); margin: 20px 0 28px; max-width: 520px; font-size: 1rem; }
 .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
-
-/* ===== STATISTIK DI TENGAH (ANTARA TOMBOL & TENTANG) ===== */
-.hero-stats-band {
-  margin-top: 50px;
-  display: flex;
-  justify-content: center;
-}
-.hero-stats {
-  display: flex;
-  gap: 48px;
-  flex-wrap: wrap;
-  justify-content: center;
-  text-align: center;
-  padding: 20px 30px;
-  background: rgba(42, 21, 10, 0.55);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-}
-.hero-stats strong { display: block; font-size: 1.7rem; font-weight: 800; color: var(--accent); }
+.hero-stats { display: flex; gap: 32px; margin-top: 40px; flex-wrap: wrap; }
+.hero-stats strong { display: block; font-size: 1.5rem; font-weight: 800; color: var(--accent); }
 .hero-stats span { font-size: 0.85rem; color: var(--muted); }
 
 /* Hero visual */
@@ -247,6 +229,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .paket-card[open].paket-card .arrow-icon { transform: rotate(180deg); }
 
+/* ===== LIST FITUR DIPERBESAR ===== */
 .fitur-list {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -380,10 +363,8 @@ button { font-family: inherit; cursor: pointer; }
   .about-stats { grid-template-columns: 1fr 1fr; }
   .flow-grid { grid-template-columns: 1fr; }
   .contact-cards { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
   .footer-links { flex-wrap: wrap; justify-content: center; }
-
-  .hero-stats { gap: 24px; padding: 16px 20px; }
-  .hero-stats strong { font-size: 1.4rem; }
 
   .fitur-list { grid-template-columns: 1fr; max-width: 100%; }
   .fitur-list li { font-size: 1.12rem; }
